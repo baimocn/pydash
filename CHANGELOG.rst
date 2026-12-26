@@ -6,6 +6,7 @@ Changelog
 Unreleased
 ----------
 
+- Compare independently constructed cyclic containers in ``is_equal`` and ``is_equal_with`` instead of raising ``RecursionError``. Two separate self-referential lists or dicts with matching values now compare equal, while differing values elsewhere in the cycle still compare unequal.
 - Pass only the element to text and conversion functions with options, such as ``trim``, ``slugify`` and ``parse_int``, when they are used as iteratees. The index was read as the first option, so ``map_(["10", "10", "10"], parse_int)`` returned ``[10, None, 2]`` and ``map_([" a "], trim)`` raised ``TypeError``.
 - Pass both values to ``round_``, ``floor`` and ``ceil`` in ``zip_with`` and the reduce functions, so ``zip_with([1.234], [1], round_)`` rounds to one decimal place.
 - Resolve a deep path in ``result``, as ``get`` does, instead of only looking up a single key. ``result({"a": [{"b": {"c": lambda: 3}}]}, "a[0].b.c")`` returned ``None`` instead of ``3``, and a list path such as ``["a", 0, "b", "c"]`` raised ``TypeError``. A key that is present as-is, such as a dotted dict key, still wins over reading it as a path. A callable is invoked at every step of the path, as in lodash, so ``result({"a": lambda: {"b": 1}}, "a.b")`` is ``1``, and an empty path gives the default instead of the object itself.
