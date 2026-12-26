@@ -120,3 +120,4 @@ Contributors
 - Ishaan3H, `Ishaan3H@github <https://github.com/Ishaan3H>`_
 - tm-droid, `tm-droid@github <https://github.com/tm-droid>`_
 - nicholasdixon, `CoolCoder54323@github <https://github.com/CoolCoder54323>`_
+- togetstar, `togetstar@github <https://github.com/togetstar>`_
